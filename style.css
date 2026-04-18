@@ -12,7 +12,6 @@
   --card-2: rgba(255, 255, 255, 0.04);
   --border: rgba(255, 255, 255, 0.12);
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-  --green: #16763a;
   --green-soft: #9ef2b6;
   --blue-tear: #8fd9ff;
   --pink-heart: rgba(255, 170, 210, 0.28);
@@ -24,20 +23,21 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
 }
 
 body {
   font-family: 'Inter', sans-serif;
   color: var(--white);
   background:
-    radial-gradient(circle at top, rgba(221,184,107,0.12), transparent 18%),
-    radial-gradient(circle at bottom right, rgba(255,255,255,0.04), transparent 20%),
+    radial-gradient(circle at top, rgba(221, 184, 107, 0.12), transparent 18%),
+    radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.04), transparent 20%),
     linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
   position: relative;
+  overflow: hidden;
 }
 
 .app-shell {
@@ -54,9 +54,9 @@ body {
 }
 
 .sparkles {
-  background-image: radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
   background-size: 28px 28px;
-  opacity: 0.18;
+  opacity: 0.16;
 }
 
 .floating-heart {
@@ -70,11 +70,11 @@ body {
 .page {
   position: absolute;
   inset: 0;
-  padding: 22px;
+  padding: 18px;
   opacity: 0;
   visibility: hidden;
-  transform: scale(1.03);
-  transition: opacity 0.75s ease, transform 0.75s ease, visibility 0.75s;
+  transform: scale(1.02);
+  transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
 }
 
 .page.active {
@@ -93,14 +93,14 @@ body {
   position: relative;
   width: 100%;
   height: 100%;
-  padding: 34px;
-  border-radius: 34px;
+  padding: 28px;
+  border-radius: 28px;
   border: 1px solid var(--border);
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
   box-shadow: var(--shadow);
   backdrop-filter: blur(16px);
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .page-overlay {
@@ -112,15 +112,15 @@ body {
 
 .page-tag {
   display: inline-block;
-  padding: 9px 16px;
+  padding: 9px 15px;
   border-radius: 999px;
-  border: 1px solid rgba(221,184,107,0.28);
-  background: rgba(221,184,107,0.09);
+  border: 1px solid rgba(221, 184, 107, 0.28);
+  background: rgba(221, 184, 107, 0.09);
   color: var(--gold-soft);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .hero-content {
@@ -129,59 +129,62 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
+  min-height: 100%;
 }
 
 .hero-title,
-.section-title {
+.section-title,
+.signature strong,
+.vs-badge {
   font-family: 'Cormorant Garamond', serif;
 }
 
 .hero-title {
-  font-size: clamp(4.2rem, 12vw, 8.6rem);
-  line-height: 0.92;
+  font-size: clamp(3.4rem, 12vw, 8.6rem);
+  line-height: 0.95;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
 .glow-title {
   text-shadow:
-    0 0 20px rgba(221,184,107,0.12),
-    0 0 50px rgba(221,184,107,0.08);
+    0 0 20px rgba(221, 184, 107, 0.12),
+    0 0 50px rgba(221, 184, 107, 0.08);
 }
 
 .hero-subtitle {
-  margin-top: 10px;
+  margin-top: 8px;
   color: var(--gold-soft);
-  font-size: clamp(1.2rem, 2.5vw, 2rem);
-  letter-spacing: 1px;
+  font-size: clamp(1.1rem, 4.2vw, 2rem);
+  letter-spacing: 0.5px;
 }
 
 .hero-divider {
-  width: 140px;
+  width: 110px;
   height: 1px;
-  margin: 26px 0;
+  margin: 22px 0;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .hero-text {
   max-width: 720px;
-  font-size: 1.03rem;
-  line-height: 1.95;
+  font-size: 0.98rem;
+  line-height: 1.85;
   color: var(--muted);
-  min-height: 70px;
+  min-height: 64px;
 }
 
 .section-title {
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  line-height: 1;
-  margin-bottom: 22px;
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.02;
+  margin-bottom: 18px;
 }
 
 .page-grid,
 .final-layout {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 26px;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
 .left-col,
@@ -197,8 +200,8 @@ body {
 .fun-footer {
   background: var(--card-2);
   border: 1px solid var(--border);
-  border-radius: 26px;
-  padding: 24px;
+  border-radius: 22px;
+  padding: 18px;
   box-shadow: var(--shadow);
 }
 
@@ -207,10 +210,10 @@ body {
 .fun-line,
 .fun-footer p {
   color: var(--muted);
-  line-height: 1.95;
-  font-size: 1rem;
-  margin-bottom: 16px;
-  min-height: 24px;
+  line-height: 1.85;
+  font-size: 0.97rem;
+  margin-bottom: 14px;
+  min-height: 22px;
 }
 
 .highlight-line,
@@ -221,8 +224,8 @@ body {
 
 .btn-row {
   display: flex;
-  gap: 14px;
-  margin-top: 24px;
+  gap: 12px;
+  margin-top: 20px;
   flex-wrap: wrap;
 }
 
@@ -234,21 +237,22 @@ body {
   appearance: none;
   border: none;
   cursor: pointer;
-  padding: 16px 30px;
+  padding: 14px 22px;
   border-radius: 999px;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  min-height: 48px;
 }
 
 .nav-btn:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .nav-btn.gold {
   color: #0d1b21;
   background: linear-gradient(135deg, var(--gold), var(--gold-soft));
-  box-shadow: 0 10px 26px rgba(221,184,107,0.24);
+  box-shadow: 0 10px 26px rgba(221, 184, 107, 0.24);
 }
 
 .nav-btn.ghost {
@@ -260,24 +264,26 @@ body {
 
 .photo-stack {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
 .photo-card {
-  min-height: 220px;
-  border-radius: 24px;
+  min-height: 210px;
+  border-radius: 20px;
   overflow: hidden;
   background: rgba(255,255,255,0.05);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  transform: translateY(26px) scale(0.96);
+  transform: translateY(22px) scale(0.97);
   opacity: 0;
-  transition: transform 0.65s ease, opacity 0.65s ease;
+  transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
 .photo-card.show,
-.big-photo.show {
+.big-photo.show,
+.club-box.show,
+.vs-badge.show {
   transform: translateY(0) scale(1);
   opacity: 1;
 }
@@ -300,7 +306,7 @@ body {
 .fun-card {
   max-width: 920px;
   width: 100%;
-  margin-bottom: 26px;
+  margin-bottom: 20px;
 }
 
 .fun-line.strong {
@@ -312,67 +318,85 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 18px;
   flex-wrap: wrap;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
+  width: 100%;
 }
 
 .club-box {
-  width: 250px;
-  min-height: 320px;
-  padding: 22px;
-  border-radius: 28px;
+  width: 100%;
+  max-width: 280px;
+  min-height: 290px;
+  padding: 18px;
+  border-radius: 24px;
   background: rgba(255,255,255,0.05);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   position: relative;
-  animation: popUp 0.7s ease both;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
 }
 
 .club-box img {
   width: 100%;
-  height: 180px;
+  height: 150px;
   object-fit: contain;
   display: block;
 }
 
 .club-box h3 {
-  margin-top: 12px;
-  margin-bottom: 10px;
-  font-size: 1.35rem;
+  margin-top: 10px;
+  margin-bottom: 8px;
+  font-size: 1.25rem;
 }
 
 .club-box p {
   color: var(--muted);
-  line-height: 1.75;
+  line-height: 1.7;
+  font-size: 0.96rem;
 }
 
 .pal-box {
-  transform: scale(1.05);
-  border-color: rgba(221,184,107,0.28);
+  border-color: rgba(221,184,107,0.45);
+  box-shadow:
+    0 22px 60px rgba(221,184,107,0.18),
+    0 0 30px rgba(22,118,58,0.18);
 }
 
 .pal-box h3 {
-  color: var(--green-soft);
+  color: #aef5c2;
+  font-size: 1.45rem;
+}
+
+.pal-box p {
+  color: #e8fff0;
+  font-weight: 600;
 }
 
 .cor-box h3 {
   color: #d8efff;
+  opacity: 0.95;
+}
+
+.cor-box p {
+  color: #d6e6ee;
 }
 
 .vs-badge {
-  width: 82px;
-  height: 82px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: linear-gradient(135deg, rgba(221,184,107,0.2), rgba(255,255,255,0.06));
   border: 1px solid rgba(221,184,107,0.28);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.3rem;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--gold-soft);
   box-shadow: var(--shadow);
+  opacity: 0;
+  transform: scale(0.7);
 }
 
 .tear {
@@ -386,12 +410,12 @@ body {
 
 .t1 {
   left: 76px;
-  top: 153px;
+  top: 132px;
 }
 
 .t2 {
   right: 76px;
-  top: 160px;
+  top: 138px;
   animation-delay: 1s;
 }
 
@@ -407,36 +431,36 @@ body {
 }
 
 .surprise-frame {
-  width: min(100%, 430px);
+  width: min(100%, 360px);
   aspect-ratio: 4 / 5;
-  padding: 12px;
-  border-radius: 34px;
+  padding: 10px;
+  border-radius: 26px;
   background: linear-gradient(135deg, rgba(221,184,107,0.28), rgba(255,255,255,0.04));
   border: 1px solid rgba(221,184,107,0.22);
   box-shadow: 0 18px 60px rgba(221,184,107,0.14);
-  transform: translateY(26px) scale(0.96);
+  transform: translateY(22px) scale(0.97);
   opacity: 0;
   transition: transform 0.7s ease, opacity 0.7s ease;
 }
 
 .surprise-frame img {
-  border-radius: 24px;
+  border-radius: 18px;
 }
 
 .signature {
-  margin-top: 22px;
+  margin-top: 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .signature span {
   color: var(--gold-soft);
+  font-size: 0.96rem;
 }
 
 .signature strong {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3rem;
+  font-size: 2.4rem;
   line-height: 1;
 }
 
@@ -452,7 +476,9 @@ body {
 }
 
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 @keyframes floatHeart {
@@ -483,56 +509,182 @@ body {
   }
 }
 
-@keyframes popUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@media (max-width: 980px) {
-  .page-grid,
-  .final-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 700px) {
+@media (min-width: 760px) {
   .page {
-    padding: 12px;
+    padding: 22px;
   }
 
   .page-content {
-    padding: 22px 18px;
-    border-radius: 24px;
+    padding: 34px;
+    border-radius: 34px;
+  }
+
+  .page-grid,
+  .final-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 26px;
   }
 
   .photo-stack {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .photo-card {
+    min-height: 220px;
+  }
+
+  .club-stage {
+    gap: 28px;
   }
 
   .club-box {
-    width: 100%;
-    max-width: 280px;
+    width: 250px;
+    min-height: 320px;
+    padding: 22px;
   }
 
-  .btn-row {
-    flex-direction: column;
+  .club-box img {
+    height: 180px;
   }
 
-  .nav-btn {
-    width: 100%;
+  .club-box h3 {
+    font-size: 1.35rem;
+  }
+
+  .pal-box {
+    transform: scale(1.13);
+  }
+
+  .pal-box.show {
+    transform: translateY(0) scale(1.13);
+  }
+
+  .vs-badge {
+    width: 82px;
+    height: 82px;
+    font-size: 2.3rem;
+  }
+
+  .surprise-frame {
+    width: min(100%, 430px);
+    padding: 12px;
+    border-radius: 34px;
+  }
+
+  .surprise-frame img {
+    border-radius: 24px;
+  }
+
+  .signature strong {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .page {
+    position: relative;
+    inset: auto;
+    min-height: 100vh;
+    display: none;
+    padding: 10px;
+    transform: none;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  .page.leaving {
+    opacity: 0;
+    transform: none;
+  }
+
+  .page-content {
+    min-height: calc(100vh - 20px);
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
   }
 
   .hero-text,
   .text-card p,
   .final-letter p,
   .fun-line,
-  .fun-footer p {
-    font-size: 0.97rem;
+  .fun-footer p,
+  .club-box p {
+    font-size: 0.95rem;
+    line-height: 1.72;
+  }
+
+  .text-card,
+  .final-letter,
+  .fun-card,
+  .fun-footer {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .btn-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 0.95rem;
+  }
+
+  .photo-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-card {
+    min-height: 200px;
+  }
+
+  .club-stage {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .club-box {
+    max-width: 260px;
+    min-height: 270px;
+  }
+
+  .vs-badge {
+    width: 60px;
+    height: 60px;
+    font-size: 1.7rem;
+  }
+
+  .surprise-frame {
+    max-width: 320px;
+  }
+
+  .signature strong {
+    font-size: 2.2rem;
   }
 }
